@@ -14,6 +14,7 @@
     <title>izyomart</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/izyomart-icon.svg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
@@ -68,6 +69,45 @@
       .loaded .loading-content { opacity: 1; }
       .loaded .skeleton-wrapper { display: none; }
     </style>
+    <style>
+  /* ظهور قسم العنوان */
+  .section-head { animation: fadeUp .8s ease backwards; }
+
+  /* لمعان متحرك على العنوان */
+  .shine-text {
+    line-height: 1.6;
+    background: linear-gradient(90deg, #1f2937, #ef4444, #f97316, #1f2937);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+  }
+
+  /* الخط تحت العنوان */
+  .title-line {
+    width: 90px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #f97316, #ef4444);
+    animation: growLine 1s .4s ease backwards;
+  }
+
+  /* ظهور المنتجات بالتتابع */
+  #productGrid > * { animation: fadeUp .6s ease backwards; }
+  #productGrid > *:nth-child(5n+2) { animation-delay: .1s; }
+  #productGrid > *:nth-child(5n+3) { animation-delay: .2s; }
+  #productGrid > *:nth-child(5n+4) { animation-delay: .3s; }
+  #productGrid > *:nth-child(5n)   { animation-delay: .4s; }
+
+  @keyframes shine   { to { background-position: 300% 0; } }
+  @keyframes growLine { from { width: 0; opacity: 0; } }
+  @keyframes fadeUp  { from { opacity: 0; transform: translateY(25px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-head, .shine-text, .title-line, #productGrid > * { animation: none; }
+  }
+</style>
   </head>
   <body class="min-h-screen flex flex-col">
     <div
@@ -75,7 +115,7 @@
       id="elegantText"
       class=" select-none text-orange-500 text-center py-4 text-xl sm:text-4xl font-bold tracking-wide uppercase transition-all duration-700 ease-out"
       >
-      لمستك الأنيقة تبدأ هنا
+      <i class="fa-solid fa-fire"></i> % خصومات تصل إلى 40
     </div>
 
     <header class="bg-white shadow-lg">
@@ -84,7 +124,7 @@
       >
         <a href="../../index.html" class="flex items-center space-x-2 ">
           <img
-            src="https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/izyomart-logo.svg"
+            src="https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/izyomart-logo-simple.svg"
             alt="Feba Logo"
             class="h-10 md:h-13 w-auto"
           />
@@ -117,9 +157,10 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="🔥"
-              class="w-full px-4 py-2 border-2 border-gray-800 rounded font-medium focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder-gray-400"
+              placeholder= "إبحث عن المنتج"
+              class="peer w-full rounded-full border border-gray-300 py-2.5 pr-11 pl-4 outline-none focus:border-orange-500"
             />
+            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none hidden peer-placeholder-shown:block"></i>
           </div>
 
           <div class="flex space-x-4 items-center">
@@ -183,9 +224,10 @@
           <input
             id="mobileSearch"
             type="text"
-            placeholder="🔥"
-            class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-orange-500"
+            placeholder="إبحث عن المنتج"
+            class="peer w-full rounded-full border border-gray-300 py-2.5 pr-11 pl-4 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
           />
+          
 
           <div class="flex justify-center space-x-4 items-center mt-2">
             <a
@@ -246,44 +288,30 @@
             </button>
             <button id="menuToggle"
               class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="عباية"
+              data-category="منظمات منزلية"
             >
-              عباية
+              منظمات منزلية
             </button>
             <button
               class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="بيجامة"
+              data-category="أجهزة منزلية"
             >
-              بيجامة
+              أجهزة منزلية
             </button>
             <button
               class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="ملابس رياضية"
+              data-category="مستلزمات رياضية"
             >
-              ملابس رياضية
+              مستلزمات رياضية
             </button>
             <button
               class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="جلابة"
+              data-category="إلكترونيات"
             >
-              جلابة
-            </button>
-
-            <button
-              class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="مجوهرات"
-            >
-              مجوهرات
+              إلكترونيات
             </button>
 
             
-
-            <button
-              class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-              data-category="أونصومبل"
-            >
-            أونصومبل
-            </button>
           </nav>
         </div>
       </div>
@@ -301,42 +329,29 @@
         </button>
         <button
           class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="عباية"
+          data-category="منظمات منزلية"
         >
-          عباية
+          منظمات منزلية
         </button>
         <button
           class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="بيجامة"
+          data-category="أجهزة منزلية"
         >
-          بيجامة
+          أجهزة منزلية
         </button>
         <button
           class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="ملابس رياضية"
+          data-category="مستلزمات رياضية"
         >
-          ملابس رياضية
+          مستلزمات رياضية
         </button>
         <button
           class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="جلابة"
+          data-category="إلكترونيات"
         >
-          جلابة
-        </button>
-        <button
-          class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="مجوهرات"
-        >
-          مجوهرات
+          إلكترونيات
         </button>
         
-
-        <button
-          class="category-btn px-4 py-2 hover:bg-gray-200 rounded"
-          data-category="أونصومبل"
-        >
-          أونصومبل
-        </button>
       </div>
     </nav>
 
@@ -357,15 +372,37 @@
       </div>
     </div>
 
-    <main class=" w-full md:w-[80%] flex-grow container mx-auto px-2 sm:px-4 py-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-8 text-center">
-        إكتشفي اخر المنتجات
-      </h2>
-      <div
-        class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6"
-        id="productGrid"
-      ></div>
-    </main>
+    <main class="w-full md:w-[80%] flex-grow container mx-auto px-2 sm:px-4 py-8">
+  <div class="section-head text-center mb-8" dir="rtl">
+    <!-- شارة -->
+    <span class="inline-flex items-center gap-2 bg-red-50 text-red-600 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-3">
+      <i class="fa-solid fa-bolt fa-beat"></i>
+      وأخيرا وصل
+    </span>
+
+    <!-- العنوان -->
+    <h2 class="flex items-center justify-center gap-3 text-2xl sm:text-3xl font-extrabold">
+      <i class="fa-solid fa-fire fa-beat-fade text-orange-500"></i>
+      <span class="shine-text">اكتشف أحدث المنتجات</span>
+      <i class="fa-solid fa-bag-shopping fa-bounce text-red-500"></i>
+    </h2>
+
+    <!-- الوصف -->
+    <p class="text-gray-500 text-sm sm:text-base mt-2">
+      اختيارات مميزة بأسعار تناسبك، تسوّق الآن!
+    </p>
+
+    <!-- خط متحرك -->
+    <div class="title-line mx-auto mt-4"></div>
+  </div>
+
+  <div
+    class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6"
+    id="productGrid"
+  ></div>
+</main>
+
+
 
     <footer dir="rtl" class="bg-black text-white">
       <div class="container mx-auto px-4 py-8 md:py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-right">
@@ -377,7 +414,7 @@
             class="h-16 w-auto mb-4 inline-block"
           />
           <p class="text-sm text-gray-400 mb-4">
-            متجر izyomart هو وجهتك للأزياء النسائية. لطلب أو استفسار، تواصل معنا:
+            متجر izyomart، كل ما تحتاجه في مكان واحد: منظمات وأجهزة منزلية، إلكترونيات ومستلزمات رياضية. للطلب أو الاستفسار، تواصل معنا:
           </p>
           
           <a dir="ltr" href="https://wa.me/212619786178" target="_blank" class="text-sm font-bold text-orange-500 hover:text-orange-300 transition flex items-center justify-end">
@@ -432,39 +469,39 @@
         },
 
         {
-          title: "جلابة مغربية بزواقة فلسطينية",
+          title: "إلكترونيات مغربية بزواقة فلسطينية",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/jlaba/jlaba-zwa9a-palestine/jlaba-zwa9a-palestine-bleumarine005.webp",
           price: "300.00",
           originalPrice: "350.00",
           discount: 14,
-          category: "جلابة",
+          category: "إلكترونيات",
           tag: "جديد",
-          link: "./products/jlaba/جلابة-بزواقة-الفلسطينية",
-          alt: " جلابة مغربية بزواقة فلسطينية" 
+          link: "./products/jlaba/إلكترونيات-بزواقة-الفلسطينية",
+          alt: " إلكترونيات مغربية بزواقة فلسطينية" 
         },
 
         {
-          title: " ملابس رياضية نسائية (Oversize) قطعتين",
+          title: " مستلزمات رياضية نسائية (Oversize) قطعتين",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/sport/sport-oversize-2pc/sport-oversize-2pc-noire001.webp",
           price: "270.00",
           originalPrice: "300.00",
           discount: 10,
-          category: "ملابس رياضية",
+          category: "مستلزمات رياضية",
           tag: "TOP",
           link: "./products/sport/ملابس-رياضية-أوفرسايز-قطعتين",
-          alt: " ملابس رياضية نسائية (Oversize) قطعتين" 
+          alt: " مستلزمات رياضية نسائية (Oversize) قطعتين" 
         },
 
         {
-          title: "جلابة مغربية بزواقة الكارو",
+          title: "إلكترونيات مغربية بزواقة الكارو",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/jlaba/jlaba-zwa9a-caro/jlaba-zwa9a-caro-noire001.webp",
           price: "300.00",
           originalPrice: "350.00",
           discount: 14,
-          category: "جلابة",
+          category: "إلكترونيات",
           tag: "جديد",
-          link: "./products/jlaba/جلابة-بزواقة-كارو",
-          alt: " جلابة مغربية بزواقة الكارو" 
+          link: "./products/jlaba/إلكترونيات-بزواقة-كارو",
+          alt: " إلكترونيات مغربية بزواقة الكارو" 
         },
 
         {
@@ -480,39 +517,39 @@
         },
 
         {
-          title: "بيجامة طويلة موبرة مزوقة",
+          title: "أجهزة منزلية طويلة موبرة مزوقة",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/pyjama/pyjama-twila-mopra-mzaw9a/pyjama-twila-mopra-mzaw9a-bleu002.webp",
           price: "160.00",
           originalPrice: "200.00",
           discount: 20,
-          category: "بيجامة",
+          category: "أجهزة منزلية",
           tag: "جديد",
-          link: "./products/pyjama/بيجامة-طويلة-موبرة-مزوقة",
-          alt: "بيجامة طويلة موبرة مزوقة" 
+          link: "./products/pyjama/أجهزة منزلية-طويلة-موبرة-مزوقة",
+          alt: "أجهزة منزلية طويلة موبرة مزوقة" 
         },
 
         {
-          title: " ملابس رياضية نسائية (Urban) قطعتين",
+          title: " مستلزمات رياضية نسائية (Urban) قطعتين",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/sport/sport-urban-2pc/sport-urban-2pc-gris001.webp",
           price: "209.99",
           originalPrice: "250.00",
           discount: 16,
-          category: "ملابس رياضية",
+          category: "مستلزمات رياضية",
           tag: "الأكثر طلبا",
           link: "./products/sport/ملابس-رياضية-يوربان-قطعتين",
-          alt: " ملابس رياضية نسائية (Urban) قطعتين" 
+          alt: " مستلزمات رياضية نسائية (Urban) قطعتين" 
         },
 
         {
-          title: "بيجامة طويلة الكم بالشبكة",
+          title: "أجهزة منزلية طويلة الكم بالشبكة",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/pyjama/pyjama-twila-blkom-chbka/pyjama-twila-blkom-chbka-ciel002.webp",
           price: "160.00",
           originalPrice: "200.00",
           discount: 20,
-          category: "بيجامة",
+          category: "أجهزة منزلية",
           tag: "جديد",
-          link: "./products/pyjama/بيجامة-طويلة-الكم-بالشبكة",
-          alt: "بيجامة طويلة الكم بالشبكة" 
+          link: "./products/pyjama/أجهزة منزلية-طويلة-الكم-بالشبكة",
+          alt: "أجهزة منزلية طويلة الكم بالشبكة" 
         },
 
         {
@@ -528,27 +565,27 @@
         },
 
         {
-          title: "بيجامة كانيش بالصدفة",
+          title: "أجهزة منزلية كانيش بالصدفة",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets@main/products/pyjama/pyjama-kanich-bsdfa/pyjama-kanich-bsdfa-move002.webp",
           price: "200.00",
           originalPrice: "250.00",
           discount: 20,
-          category: "بيجامة",
+          category: "أجهزة منزلية",
           tag: "جديد",
-          link: "./products/pyjama/بيجامة-كانيش-بالصدفة",
-          alt: "بيجامة طويلة كانيش بالصدفة" 
+          link: "./products/pyjama/أجهزة منزلية-كانيش-بالصدفة",
+          alt: "أجهزة منزلية طويلة كانيش بالصدفة" 
         },
         
         {
-          title: "عباية ستراس الإمراتية",
+          title: "منظمات منزلية ستراس الإمراتية",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets/products/abaya/abaya-strass/abaya-strass-move001.webp",
           price: "349.00",
           originalPrice: "400.00",
           discount: 13,
-          category: "عباية",
+          category: "منظمات منزلية",
           tag: "",
-          link: "./products/abaya/عباية-ستراس-الإمراتية-بالفولار",
-          alt: "عباية ستراس الإمراتية" 
+          link: "./products/abaya/منظمات منزلية-ستراس-الإمراتية-بالفولار",
+          alt: "منظمات منزلية ستراس الإمراتية" 
         },
 
         {
@@ -564,15 +601,15 @@
         },
 
         {
-          title: "عباية نور الإمراتية",
+          title: "منظمات منزلية نور الإمراتية",
           img: "https://cdn.jsdelivr.net/gh/febashop/website-assets/products/abaya/abaya-nour/abaya-nour-beige001.webp",
           price: "309.00",
           originalPrice: "400.00",
           discount: 23,
-          category: "عباية",
+          category: "منظمات منزلية",
           tag: "",
-          link: "./products/abaya/عباية-نور-الإمراتية-بالفولار",
-          alt:"عباية نور الإمراتية"  
+          link: "./products/abaya/منظمات منزلية-نور-الإمراتية-بالفولار",
+          alt:"منظمات منزلية نور الإمراتية"  
         },
         
       ];
@@ -707,37 +744,76 @@
       //تغيير حركة و مضمون النص
 
       const texts = [
-        "لمستك الأنيقة تبدأ هنا",
-        "موضتك… كما تحبين",
-        "اختيارك يعبر عنك",
-        "أناقة كل يوم",
-        "إطلالتك أجمل معنا"
+        '<i class="fa-solid fa-fire"></i> %  خصومات تصل إلى 40',
+        '<i class="fa-solid fa-bolt"></i>! عروض  لفترة محدودة،الحق قبل النفاد',
+        '<i class="fa-solid fa-truck-fast"></i> توصيل سريع حتى باب منزلك',
+        '<i class="fa-solid fa-money-bill-wave"></i> الدفع عند الاستلام، تسوّق بكل اطمئنان',
+        '<i class="fa-solid fa-gift"></i> عروض جديدة كل يوم، لا تفوّتها!'
+        
       ];
 
       // تأثيرات ناعمة مناسبة لمتجر نسائي
-      const effects = [
-        "opacity-0 translate-y-3",
-        "opacity-0 -translate-y-3",
-        "opacity-0 scale-95",
-        "opacity-0 blur-sm"
-      ];
+        const effects = [
+    // انزلاق للأعلى
+    { out: "translateY(-100%)", in: "translateY(100%)" },
+    // انزلاق جانبي
+    { out: "translateX(-60px)", in: "translateX(60px)" },
+    // تكبير قافز
+    { out: "scale(0.8)", in: "scale(1.25)" },
+    // قلب ثلاثي الأبعاد
+    { out: "perspective(600px) rotateX(90deg)", in: "perspective(600px) rotateX(-90deg)" }
+  ];
 
-      let index = 0;
-      const el = document.getElementById("elegantText");
+  const el = document.getElementById("elegantText");
+  const visible = { opacity: 1, transform: "none" };
+  let index = 0;
+  let step = 0;
+  let paused = false;
 
-      function changeText() {
-        const effect = effects[Math.floor(Math.random() * effects.length)];
+  function shakeIcon() {
+    el.querySelector("i")?.animate(
+      [
+        { transform: "scale(1) rotate(0)" },
+        { transform: "scale(1.4) rotate(-15deg)" },
+        { transform: "scale(1.4) rotate(15deg)" },
+        { transform: "scale(1.2) rotate(-8deg)" },
+        { transform: "scale(1) rotate(0)" }
+      ],
+      { duration: 600, delay: 300 }
+    );
+  }
 
-        el.classList.add(...effect.split(" "));
+  async function changeText() {
+    const effect = effects[step++ % effects.length];
 
-        setTimeout(() => {
-          index = (index + 1) % texts.length;
-          el.textContent = texts[index];
-          el.classList.remove(...effect.split(" "));
-        }, 650);
-      }
+    // خروج النص الحالي
+    const exit = el.animate(
+      [visible, { opacity: 0, transform: effect.out }],
+      { duration: 300, easing: "ease-in", fill: "forwards" }
+    );
+    await exit.finished;
 
-      setInterval(changeText, 2800);
+    index = (index + 1) % texts.length;
+    el.innerHTML = texts[index];
+
+    // دخول النص الجديد بحركة مرنة
+    el.animate(
+      [{ opacity: 0, transform: effect.in }, visible],
+      { duration: 500, easing: "cubic-bezier(.2, 1.4, .4, 1)" }
+    );
+    exit.cancel();
+    shakeIcon();
+  }
+
+  el.innerHTML = texts[0];
+  shakeIcon();
+
+  el.addEventListener("mouseenter", () => (paused = true));
+  el.addEventListener("mouseleave", () => (paused = false));
+
+  setInterval(() => {
+    if (!paused && !document.hidden) changeText();
+  }, 3000);
 
 
       
