@@ -47,6 +47,41 @@
         margin-left: 5px;
       }
 
+      /* قص العنوان الطويل وإظهار ثلاث نقط */
+      .product-card .title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1; /* عدد الأسطر الظاهرة */
+        line-clamp: 1;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+      }
+
+      /* شريط "جديد" المائل */
+      .ribbon {
+        position: absolute;
+        top: 14px;
+        left: -32px;
+        width: 120px;
+        transform: rotate(-45deg);
+        text-align: center;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 2;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+        z-index: 5;
+      }
+      @media (min-width: 768px) {
+        .ribbon {
+          top: 18px;
+          left: -34px;
+          width: 130px;
+          font-size: 12px;
+        }
+      }
+
       /* تأثير الـ Skeleton الرمادي */
       .skeleton {
         background-color: #e2e8f0;
@@ -460,10 +495,11 @@
           title: "مكنسة محمولة لاسلكية 3 في 1",
           img: "https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/products/electromenage/mini-aspirateur/product-thubnail.webp",
           price: "195.00",
-          originalPrice: "300.00",
-          discount: 17,
-          category: "منظمات منزلية",
-          tag: "",
+          originalPrice: "300.00", // اتركه "" إذا لم يكن هناك تخفيض
+          category: "أجهزة منزلية",
+          tag: "جديد",          // اتركه "" لإخفاء الشريط
+          tagColor: "#16a34a",  // لون الشريط
+          shipping: "شامل ثمن الشحن ", // اتركه "" لإخفاء النص
           link: "./products/electromenage/mini-aspirateur/portable-wireless-vacuum-3in1.html",
           alt: "مكنسة محمولة لاسلكية 3 في 1" 
         },
@@ -476,6 +512,14 @@
 
        
       ];
+      // حساب نسبة التخفيض (ترجع 0 إذا لم يكن هناك تخفيض)
+      function getDiscount(price, originalPrice) {
+        const current = Number(price);
+        const original = Number(originalPrice);
+        if (!(current > 0 && original > current)) return 0;
+        return Math.round(((original - current) / original) * 100);
+      }
+
       // Generate product cards
       const productGrid = document.getElementById("productGrid");
       
@@ -485,6 +529,9 @@
       card.className = "product-card block relative  overflow-hidden";
       card.setAttribute("data-category", product.category);
 
+      const discount = getDiscount(product.price, product.originalPrice);
+      const hasOldPrice = Number(product.originalPrice) > Number(product.price);
+
       card.innerHTML = `
         <div class="skeleton-wrapper absolute inset-0 z-10 p-4 flex flex-col">
           <div class="skeleton w-full h-48 mb-4"></div>
@@ -493,22 +540,22 @@
         </div>
 
         <div class="loading-content flex flex-col h-full">
-          <div class="relative">
+          <div class="relative overflow-hidden">
             <img src="${product.img}" class="w-full h-50 md:h-50 object-cover" alt="${product.title}" onload="this.closest('.product-card').classList.add('loaded')">
-            ${product.discount ? `<div class="discount-badge absolute top-2.5 right-2.5 bg-red-500 text-white px-2 py-1 rounded font-bold text-[8px] md:text-xs">-${product.discount}%</div>` : ''}
-            ${product.tag ? `<div class="sale-tag absolute top-2.5 left-2.5 bg-black text-white px-2 py-1 rounded font-bold text-[8px] md:text-xs">${product.tag}</div>` : ''}
+            ${discount > 0 ? `<div dir="ltr" class="discount-badge absolute top-2.5 right-2.5 bg-red-500 text-white px-2 py-1 rounded font-bold text-[8px] md:text-xs">-${discount}%</div>` : ''}
+            ${product.tag ? `<div class="ribbon" style="background-color: ${product.tagColor || '#000'}">${product.tag}</div>` : ''}
           </div>
           <div class="p-4 flex flex-col flex-grow">
             <div class="mb-1 text-right">
               <div class="flex items-center justify-end space-x-2">
-                <span class="text-[8px] md:text-xs text-gray-500">التوصيل مجاني</span>
+                ${product.shipping ? `<span dir="auto" class="text-[8px] md:text-xs text-gray-500">${product.shipping}</span>` : ''}
                 <span class="text-[8px] md:text-xs text-red-500 bg-gray-200 px-2 py-1 rounded">${product.category}</span>
               </div>
             </div>
-            <h3 class="title text-sm font-medium text-gray-800 mb-2 text-right">${product.title}</h3>
+            <h3 dir="auto" class="title text-sm font-medium text-gray-800 mb-2 text-start">${product.title}</h3>
             <div class="mt-auto flex items-center justify-end">
               <span class="text-[15px] font-bold text-orange-500">${product.price} MAD</span>
-              ${product.originalPrice ? `<span class="original-price text-[9px] md:text-[14px]">${product.originalPrice} MAD</span>` : ''}
+              ${hasOldPrice ? `<span class="original-price text-[9px] md:text-[14px]">${product.originalPrice} MAD</span>` : ''}
             </div>
           </div>
         </div>
