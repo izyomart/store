@@ -498,7 +498,8 @@
           originalPrice: "300.00", // اتركه "" إذا لم يكن هناك تخفيض
           category: "أجهزة منزلية",
           tag: "جديد",          // اتركه "" لإخفاء الشريط
-          tagColor: "#16a34a",  // لون الشريط
+          tagColor: "#F59E0B",  // لون خلفية الشريط
+          tagTextColor: "#000", // لون نص الشريط (مثال: "#ffffff" أبيض، "#000000" أسود)
           shipping: "شامل ثمن الشحن ", // اتركه "" لإخفاء النص
           link: "./products/electromenage/mini-aspirateur/portable-wireless-vacuum-3in1.html",
           alt: "مكنسة محمولة لاسلكية 3 في 1" 
@@ -543,7 +544,7 @@
           <div class="relative overflow-hidden">
             <img src="${product.img}" class="w-full h-50 md:h-50 object-cover" alt="${product.title}" onload="this.closest('.product-card').classList.add('loaded')">
             ${discount > 0 ? `<div dir="ltr" class="discount-badge absolute top-2.5 right-2.5 bg-red-500 text-white px-2 py-1 rounded font-bold text-[8px] md:text-xs">-${discount}%</div>` : ''}
-            ${product.tag ? `<div class="ribbon" style="background-color: ${product.tagColor || '#000'}">${product.tag}</div>` : ''}
+            ${product.tag ? `<div class="ribbon" style="background-color: ${product.tagColor || '#000'}; color: ${product.tagTextColor || '#fff'}">${product.tag}</div>` : ''}
           </div>
           <div class="p-4 flex flex-col flex-grow">
             <div class="mb-1 text-right">
