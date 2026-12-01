@@ -16,14 +16,21 @@
     <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/izyomart-icon.svg" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
+    <!-- التنسيقات المشتركة -->
+    <link rel="stylesheet" href="assets/css/common.css">
+
+    <!-- تنسيقات خاصة بالصفحة الرئيسية -->
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
-      * {
-        font-family: "cairo";
-      }
+      html,
       body {
-        font-family: "Roboto", sans-serif;
-        background-color: #ecf0f1;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+      @supports not (overflow: clip) {
+        html,
+        body {
+          overflow-x: hidden;
+        }
       }
       .product-card {
         display: flex;
@@ -416,7 +423,7 @@
     </span>
 
     <!-- العنوان -->
-    <h2 class="flex items-center justify-center gap-3 text-2xl sm:text-3xl font-extrabold">
+    <h2 class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xl sm:text-3xl font-extrabold">
       <i class="fa-solid fa-fire fa-beat-fade text-orange-500"></i>
       <span class="shine-text">اكتشف أحدث المنتجات</span>
       <i class="fa-solid fa-bag-shopping fa-bounce text-red-500"></i>
@@ -485,7 +492,7 @@
       </div>
       
       <div class="py-4 container mx-auto px-4 text-center border-t border-gray-800 text-gray-500 text-sm">
-        &copy; 2026 izyomart. جميع الحقوق محفوظة.
+        &copy; 2026 izyomart. جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو الصور أو إعادة استخدامها دون إذن كتابي.
       </div>
     </footer>
     <script>
@@ -494,7 +501,7 @@
         {
           title: "مكنسة محمولة لاسلكية 3 في 1",
           img: "https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/products/electromenage/mini-aspirateur/product-thubnail.webp",
-          price: "195.00",
+          price: "245.00",
           originalPrice: "300.00", // اتركه "" إذا لم يكن هناك تخفيض
           category: "أجهزة منزلية",
           tag: "جديد",          // اتركه "" لإخفاء الشريط
@@ -651,91 +658,8 @@
           });
         });
       });
-
-      //تغيير حركة و مضمون النص
-
-      const texts = [
-        '<i class="fa-solid fa-fire"></i> %  خصومات تصل إلى 40',
-        '<i class="fa-solid fa-bolt"></i>! عروض  لفترة محدودة،الحق قبل النفاد',
-        '<i class="fa-solid fa-truck-fast"></i> توصيل سريع حتى باب منزلك',
-        '<i class="fa-solid fa-money-bill-wave"></i> الدفع عند الاستلام، تسوّق بكل اطمئنان',
-        '<i class="fa-solid fa-gift"></i> عروض جديدة كل يوم، لا تفوّتها!'
-        
-      ];
-
-      // تأثيرات ناعمة مناسبة لمتجر نسائي
-        const effects = [
-    // انزلاق للأعلى
-    { out: "translateY(-100%)", in: "translateY(100%)" },
-    // انزلاق جانبي
-    { out: "translateX(-60px)", in: "translateX(60px)" },
-    // تكبير قافز
-    { out: "scale(0.8)", in: "scale(1.25)" },
-    // قلب ثلاثي الأبعاد
-    { out: "perspective(600px) rotateX(90deg)", in: "perspective(600px) rotateX(-90deg)" }
-  ];
-
-  const el = document.getElementById("elegantText");
-  const visible = { opacity: 1, transform: "none" };
-  let index = 0;
-  let step = 0;
-  let paused = false;
-
-  function shakeIcon() {
-    el.querySelector("i")?.animate(
-      [
-        { transform: "scale(1) rotate(0)" },
-        { transform: "scale(1.4) rotate(-15deg)" },
-        { transform: "scale(1.4) rotate(15deg)" },
-        { transform: "scale(1.2) rotate(-8deg)" },
-        { transform: "scale(1) rotate(0)" }
-      ],
-      { duration: 600, delay: 300 }
-    );
-  }
-
-  async function changeText() {
-    const effect = effects[step++ % effects.length];
-
-    // خروج النص الحالي
-    const exit = el.animate(
-      [visible, { opacity: 0, transform: effect.out }],
-      { duration: 300, easing: "ease-in", fill: "forwards" }
-    );
-    await exit.finished;
-
-    index = (index + 1) % texts.length;
-    el.innerHTML = texts[index];
-
-    // دخول النص الجديد بحركة مرنة
-    el.animate(
-      [{ opacity: 0, transform: effect.in }, visible],
-      { duration: 500, easing: "cubic-bezier(.2, 1.4, .4, 1)" }
-    );
-    exit.cancel();
-    shakeIcon();
-  }
-
-  el.innerHTML = texts[0];
-  shakeIcon();
-
-  el.addEventListener("mouseenter", () => (paused = true));
-  el.addEventListener("mouseleave", () => (paused = false));
-
-  setInterval(() => {
-    if (!paused && !document.hidden) changeText();
-  }, 3000);
-
-
-      
-
-      
-
-      
-      
-
     </script>
-
-
+    <!-- الأكواد المشتركة -->
+    <script src="assets/js/common.js"></script>
   </body>
-</html>
+</html>

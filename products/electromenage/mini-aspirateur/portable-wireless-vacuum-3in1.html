@@ -5,66 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta property="og:title" content="مكنسة محمولة لاسلكية 3 في 1 | izyomart" />
     <meta property="og:description" content="قوة شفط 9000Pa، محرك 120W وبطارية 4000mAh. الدفع عند الاستلام والشحن لجميع المدن المغربية." />
-    <meta name="description" content="مكنسة محمولة لاسلكية 3 في 1 للسيارة والمكتب والبيت. الثمن 195 درهم، الدفع عند الاستلام.">
+    <meta name="description" content="مكنسة محمولة لاسلكية 3 في 1 للسيارة والمكتب والبيت. الثمن 245 درهم، الدفع عند الاستلام.">
     <title>مكنسة محمولة لاسلكية 3 في 1 | izyomart</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/izyomart/store-assets@main/izyomart-icon.svg" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- ===== تنسيقات الصفحة الرئيسية (للهيدر والفوتر) ===== -->
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
-      * {
-        font-family: "cairo";
-      }
-      body {
-        font-family: "Roboto", sans-serif;
-        background-color: #ecf0f1;
-      }
-      .product-card {
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s ease;
-        
-        overflow: hidden;
-        
-        
-        cursor: pointer;
-      }
-      .product-card:hover {
-        transform: translateY(-3px);
-        
-      }
-      
-      .original-price {
-        text-decoration: line-through;
-        color: #888;
-        font-size: 14px;
-        margin-left: 5px;
-      }
+    <!-- التنسيقات المشتركة -->
+    <link rel="stylesheet" href="../../../assets/css/common.css">
 
-      /* تأثير الـ Skeleton الرمادي */
-      .skeleton {
-        background-color: #e2e8f0;
-        position: relative;
-        overflow: hidden;
-        border-radius: 8px;
-      }
-      .skeleton::after {
-        content: "";
-        position: absolute;
-        top: 0; right: 0; bottom: 0; left: 0;
-        transform: translateX(-100%);
-        background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
-        animation: shimmer 1.5s infinite;
-      }
-      @keyframes shimmer { 100% { transform: translateX(100%); } }
-
-      /* إخفاء المحتوى بسلاسة حتى يجهز */
-      .loading-content { opacity: 0; transition: opacity 0.5s ease; }
-      .loaded .loading-content { opacity: 1; }
-      .loaded .skeleton-wrapper { display: none; }
-    </style>
     <!-- ===== تنسيقات صفحة الهبوط ===== -->
     <style>
       :root { --dark:#062f20; --dark2:#0a4a30; --green:#0e7a4a; --mint:#caf2df; --orange:#ff8408; }
@@ -381,7 +330,7 @@
           <!-- الثمن مع التخفيض -->
           <div class="mt-6">
             <div class="hero-price fx-enter" style="animation-delay:.9s">
-              <span class="price-now"><bdi id="heroPrice">195 درهم</bdi></span>
+              <span class="price-now"><bdi id="heroPrice">245 درهم</bdi></span>
               <del class="price-old"><bdi id="heroOld">300 درهم</bdi></del>
               <span class="price-off">خصم <bdi id="heroPercent">35%</bdi></span>
             </div>
@@ -570,7 +519,7 @@
         <div class="wrap pt-6 pb-8" style="max-width:34rem">
           <h2 class="title text-center mb-2 flex flex-wrap items-baseline justify-center gap-x-3" style="font-size:clamp(2.2rem,9vw,3.6rem)">
             <span>الثَّمْن</span>
-            <span id="bigPrice" style="color:var(--orange)">195 درهم</span>
+            <span id="bigPrice" style="color:var(--orange)">245 درهم</span>
             <del class="price-old" style="font-size:.55em"><bdi id="oldPrice">300 درهم</bdi></del>
           </h2>
           <p class="text-center mb-6"><span class="price-off text-lg">وفّر <bdi id="saveAmount">105 درهم</bdi></span></p>
@@ -586,7 +535,7 @@
               <!-- قائمة الكمية -->
               <div class="relative" id="qtyBox">
                 <button type="button" id="qtyToggle" class="field flex items-center justify-between font-semibold" aria-haspopup="listbox" aria-expanded="false">
-                  <span id="qtyLabel">الكمية: قطعة واحدة — 195 درهم</span>
+                  <span id="qtyLabel">الكمية: قطعة واحدة — 245 درهم</span>
                   <i id="qtyArrow" class="fa-solid fa-chevron-down transition-transform"></i>
                 </button>
                 <div id="qtyList" role="listbox" aria-label="الكمية" class="hidden absolute z-20 w-full mt-1 bg-white border border-gray-400 rounded-xl shadow-2xl p-1.5">
@@ -659,10 +608,14 @@
       </div>
       
       <div class="py-4 container mx-auto px-4 text-center border-t border-gray-800 text-gray-500 text-sm">
-        &copy; 2026 izyomart. جميع الحقوق محفوظة.
+        &copy; 2026 izyomart. جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو الصور أو إعادة استخدامها دون إذن كتابي.
       </div>
     </footer>
 
+    <!-- الأكواد المشتركة -->
+    <script src="../../../assets/js/common.js"></script>
+
+    <!-- أكواد خاصة بهذا المنتج -->
     <script>
       // ===== إعدادات صفحة الهبوط =====
       const WHATSAPP_NUMBER = "212619786178"; // يُستعمل كحل احتياطي إذا فشل الإرسال
@@ -884,79 +837,6 @@
 
 
       // ===== شريط العروض المتحرك (من الصفحة الرئيسية) =====
-      //تغيير حركة و مضمون النص
-
-      const texts = [
-        '<i class="fa-solid fa-fire"></i> %  خصومات تصل إلى 40',
-        '<i class="fa-solid fa-bolt"></i>! عروض  لفترة محدودة،الحق قبل النفاد',
-        '<i class="fa-solid fa-truck-fast"></i> توصيل سريع حتى باب منزلك',
-        '<i class="fa-solid fa-money-bill-wave"></i> الدفع عند الاستلام، تسوّق بكل اطمئنان',
-        '<i class="fa-solid fa-gift"></i> عروض جديدة كل يوم، لا تفوّتها!'
-        
-      ];
-
-      // تأثيرات ناعمة مناسبة لمتجر نسائي
-        const effects = [
-    // انزلاق للأعلى
-    { out: "translateY(-100%)", in: "translateY(100%)" },
-    // انزلاق جانبي
-    { out: "translateX(-60px)", in: "translateX(60px)" },
-    // تكبير قافز
-    { out: "scale(0.8)", in: "scale(1.25)" },
-    // قلب ثلاثي الأبعاد
-    { out: "perspective(600px) rotateX(90deg)", in: "perspective(600px) rotateX(-90deg)" }
-  ];
-
-  const el = document.getElementById("elegantText");
-  const visible = { opacity: 1, transform: "none" };
-  let index = 0;
-  let step = 0;
-  let paused = false;
-
-  function shakeIcon() {
-    el.querySelector("i")?.animate(
-      [
-        { transform: "scale(1) rotate(0)" },
-        { transform: "scale(1.4) rotate(-15deg)" },
-        { transform: "scale(1.4) rotate(15deg)" },
-        { transform: "scale(1.2) rotate(-8deg)" },
-        { transform: "scale(1) rotate(0)" }
-      ],
-      { duration: 600, delay: 300 }
-    );
-  }
-
-  async function changeText() {
-    const effect = effects[step++ % effects.length];
-
-    // خروج النص الحالي
-    const exit = el.animate(
-      [visible, { opacity: 0, transform: effect.out }],
-      { duration: 300, easing: "ease-in", fill: "forwards" }
-    );
-    await exit.finished;
-
-    index = (index + 1) % texts.length;
-    el.innerHTML = texts[index];
-
-    // دخول النص الجديد بحركة مرنة
-    el.animate(
-      [{ opacity: 0, transform: effect.in }, visible],
-      { duration: 500, easing: "cubic-bezier(.2, 1.4, .4, 1)" }
-    );
-    exit.cancel();
-    shakeIcon();
-  }
-
-  el.innerHTML = texts[0];
-  shakeIcon();
-
-  el.addEventListener("mouseenter", () => (paused = true));
-  el.addEventListener("mouseleave", () => (paused = false));
-
-  setInterval(() => {
-    if (!paused && !document.hidden) changeText();
-  }, 3000);
     </script>
     <script>
       // =================== تأثيرات الحركة ===================
