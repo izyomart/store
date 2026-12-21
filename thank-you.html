@@ -150,6 +150,7 @@
       }
 
     </style>
+    <script src="/assets/js/pixel.js"></script>
   </head>
   <body class="min-h-screen flex flex-col">
 
@@ -414,6 +415,15 @@
         let order = null;
         try { order = JSON.parse(sessionStorage.getItem("izyoOrder") || "null"); } catch (_) {}
         const state = !order ? "none" : order.sent ? "sent" : "unsent";
+
+        // بيكسل ميتا: Purchase مرة واحدة فقط لكل طلب أُرسل بنجاح (لا يتكرر عند تحديث الصفحة)
+        if (state === "sent" && !order.pixelDone && typeof fbq === "function") {
+          try {
+            fbq("track", "Purchase", { value: Number(order.total) || 0, currency: "MAD", content_ids: [order.id || order.product], content_name: order.product, content_type: "product", num_items: Number(order.qty) || 1 });
+            order.pixelDone = true;
+            sessionStorage.setItem("izyoOrder", JSON.stringify(order));
+          } catch (_) {}
+        }
 
         $("msgSent").classList.toggle("hidden", state !== "sent");
         $("msgUnsent").classList.toggle("hidden", state !== "unsent");

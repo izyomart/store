@@ -219,6 +219,7 @@
         .fx-hero canvas { display: none; }
       }
     </style>
+    <script src="/assets/js/pixel.js"></script>
   </head>
   <body class="min-h-screen flex flex-col">
 
@@ -693,6 +694,7 @@
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqDSOdPMTsMqIk1uXKhT5Xw4FaNUqHnCVzDRSUsac-qRLeYbVg0rz_wgO9bt31xQau/exec"; // رابط Google Apps Script المنتهي بـ /exec
       const PRODUCT_NAME = "مكنسة محمولة لاسلكية 3 في 1";
       const THANKS_URL = "../../../thank-you.html"; // صفحة الشكر بعد نجاح الطلب
+      const PRODUCT_ID = "JB107"; // رقم المنتج لبيكسل ميتا
 
       // ===== الأسعار: عدّل هنا فقط، والباقي يُحسب تلقائياً =====
       const OLD_PRICE = 250;                // الثمن السابق للقطعة الواحدة
@@ -867,12 +869,15 @@
           const result = await response.json();
           if (!result.success) throw new Error(result.error);
 
+          // بيكسل ميتا: Lead عند نجاح إرسال الطلب
+          try { fbq("track", "Lead", { content_name: order.product, content_ids: [PRODUCT_ID], content_type: "product", value: total, currency: "MAD", num_items: Number(qty) }); } catch (_) {}
+
           // حفظ ملخص الطلب لعرضه في صفحة الشكر ثم الانتقال إليها
           try {
             sessionStorage.setItem("izyoOrder", JSON.stringify({
               product: order.product, name: order.name, phone: order.phone, city: order.city, address: order.address,
               qty: qty, qtyText: selected.dataset.text, total: total, totalText: money(total),
-              time: new Date().toISOString(), sent: true,
+              time: new Date().toISOString(), sent: true, id: PRODUCT_ID,
             }));
           } catch (_) {}
           navigating = true;
